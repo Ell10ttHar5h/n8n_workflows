@@ -1,0 +1,646 @@
+{
+  "name": "comfyui_api",
+  "nodes": [
+    {
+      "parameters": {
+        "amount": "={{ $('Start').item.json.delay }}"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2992,
+        752
+      ],
+      "id": "95363afb-5e59-4185-a2fc-0f40e3009cde",
+      "name": "Wait3",
+      "webhookId": "b1ae82c8-b181-41cc-8cdb-5fdb99eb8207"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "06bfef1b-b9f7-4fa4-a200-e314a70bbe56",
+              "name": "prompt_id",
+              "value": "={{ $('Prompt ComfyUI API2').item.json.prompt_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2272,
+        640
+      ],
+      "id": "49d22864-846c-4fec-861e-ac62b2612620",
+      "name": "set_prompt_id3"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8188/prompt",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "prompt",
+              "value": "={{ $json.prompt }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2048,
+        640
+      ],
+      "id": "49307a0d-227d-48f9-9d6e-3cbeeb4b11ea",
+      "name": "Prompt ComfyUI API2"
+    },
+    {
+      "parameters": {
+        "url": "=http://127.0.0.1:8188/history/{{ $json.prompt_id }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2496,
+        592
+      ],
+      "id": "43dc53a9-2cff-43fe-9725-837eab42a42f",
+      "name": "Poll ComfyUI API History2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "45c7f52a-8d33-4789-bf63-870e903f05d2",
+              "leftValue": "={{ $json.body }}",
+              "rightValue": "=",
+              "operator": {
+                "type": "object",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2720,
+        592
+      ],
+      "id": "13ac3d68-b76a-4ef3-985b-5db9aa662e6e",
+      "name": "if generation complete2"
+    },
+    {
+      "parameters": {
+        "content": "## Comfy UI\n[GitHub](https://github.com/comfy-org/ComfyUI)",
+        "height": 464,
+        "width": 1376,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1984,
+        512
+      ],
+      "id": "ce69164f-e84e-4e01-a9ca-9d94bb520ab1",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "prompt",
+              "type": "any"
+            },
+            {
+              "name": "delay",
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "id": "f6b12d29-0307-45ad-8305-b7fadcaae7a1",
+      "typeVersion": 1.1,
+      "name": "Start",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        1840,
+        640
+      ]
+    }
+  ],
+  "pinData": {
+    "Start": [
+      {
+        "json": {
+          "prompt": {
+            "29": {
+              "inputs": {
+                "filename_prefix": "pov_faceless/1795816283125/1795816283125",
+                "images": [
+                  "30:8",
+                  0
+                ]
+              },
+              "class_type": "SaveImage",
+              "_meta": {
+                "title": "Save Image",
+                "cnr_id": "comfy-core",
+                "ver": "0.25.0"
+              }
+            },
+            "49": {
+              "inputs": {
+                "aspect_ratio": "9:16 (Portrait Widescreen)",
+                "megapixels": 2,
+                "multiple": 8
+              },
+              "class_type": "ResolutionSelector",
+              "_meta": {
+                "title": "Resolution Selector",
+                "cnr_id": "comfy-core",
+                "ver": "0.25.0"
+              }
+            },
+            "30:6": {
+              "inputs": {
+                "text": [
+                  "30:28",
+                  0
+                ],
+                "clip": [
+                  "30:11",
+                  0
+                ]
+              },
+              "class_type": "CLIPTextEncode",
+              "_meta": {
+                "title": "CLIP Text Encode (Prompt)",
+                "cnr_id": "comfy-core",
+                "ver": "0.25.0"
+              }
+            },
+            "30:5": {
+              "inputs": {
+                "width": [
+                  "49",
+                  0
+                ],
+                "height": [
+                  "49",
+                  1
+                ],
+                "batch_size": 1
+              },
+              "class_type": "EmptyLatentImage",
+              "_meta": {
+                "title": "Empty Latent Image",
+                "cnr_id": "comfy-core",
+                "ver": "0.25.0"
+              }
+            },
+            "30:3": {
+              "inputs": {
+                "seed": 1795816283125,
+                "steps": 8,
+                "cfg": 1,
+                "sampler_name": "euler",
+                "scheduler": "simple",
+                "denoise": 1,
+                "model": [
+                  "30:22",
+                  0
+                ],
+                "positive": [
+                  "30:6",
+                  0
+                ],
+                "negative": [
+                  "30:13",
+                  0
+                ],
+                "latent_image": [
+                  "30:5",
+                  0
+                ]
+              },
+              "class_type": "KSampler",
+              "_meta": {
+                "title": "KSampler",
+                "cnr_id": "comfy-core",
+                "ver": "0.25.0"
+              }
+            },
+            "30:8": {
+              "inputs": {
+                "samples": [
+                  "30:3",
+                  0
+                ],
+                "vae": [
+                  "30:12",
+                  0
+                ]
+              },
+              "class_type": "VAEDecode",
+              "_meta": {
+                "title": "VAE Decode",
+                "cnr_id": "comfy-core",
+                "ver": "0.25.0"
+              }
+            },
+            "30:10": {
+              "inputs": {
+                "unet_name": "krea2_turbo_fp8_scaled.safetensors",
+                "weight_dtype": "default"
+              },
+              "class_type": "UNETLoader",
+              "_meta": {
+                "title": "Load Diffusion Model",
+                "cnr_id": "comfy-core",
+                "ver": "0.25.0"
+              }
+            },
+            "30:11": {
+              "inputs": {
+                "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+                "type": "krea2",
+                "device": "default"
+              },
+              "class_type": "CLIPLoader",
+              "_meta": {
+                "title": "Load CLIP",
+                "cnr_id": "comfy-core",
+                "ver": "0.25.0"
+              }
+            },
+            "30:12": {
+              "inputs": {
+                "vae_name": "qwen_image_vae.safetensors"
+              },
+              "class_type": "VAELoader",
+              "_meta": {
+                "title": "Load VAE",
+                "cnr_id": "comfy-core",
+                "ver": "0.25.0"
+              }
+            },
+            "30:13": {
+              "inputs": {
+                "conditioning": [
+                  "30:6",
+                  0
+                ]
+              },
+              "class_type": "ConditioningZeroOut",
+              "_meta": {
+                "title": "Conditioning Zero Out",
+                "cnr_id": "comfy-core",
+                "ver": "0.25.0"
+              }
+            },
+            "30:15": {
+              "inputs": {
+                "lora_name": "krea2_dotmatrix.safetensors",
+                "strength_model": 1,
+                "model": [
+                  "30:10",
+                  0
+                ]
+              },
+              "class_type": "LoraLoaderModelOnly",
+              "_meta": {
+                "title": "Load LoRA",
+                "cnr_id": "comfy-core",
+                "ver": "0.25.0"
+              }
+            },
+            "30:16": {
+              "inputs": {
+                "prompt": [
+                  "30:17",
+                  0
+                ],
+                "max_length": 512,
+                "sampling_mode": "on",
+                "sampling_mode.temperature": 0.7,
+                "sampling_mode.top_k": 64,
+                "sampling_mode.top_p": 0.95,
+                "sampling_mode.min_p": 0.05,
+                "sampling_mode.repetition_penalty": 1.05,
+                "sampling_mode.seed": 0,
+                "sampling_mode.presence_penalty": 0,
+                "thinking": false,
+                "use_default_template": true,
+                "mtp": "auto",
+                "clip": [
+                  "30:11",
+                  0
+                ]
+              },
+              "class_type": "TextGenerate",
+              "_meta": {
+                "title": "Generate Text",
+                "cnr_id": "comfy-core",
+                "ver": "0.25.0"
+              }
+            },
+            "30:17": {
+              "inputs": {
+                "string_a": [
+                  "30:18",
+                  0
+                ],
+                "string_b": [
+                  "30:19",
+                  0
+                ],
+                "delimiter": ""
+              },
+              "class_type": "StringConcatenate",
+              "_meta": {
+                "title": "Concatenate Text",
+                "cnr_id": "comfy-core",
+                "ver": "0.25.0"
+              }
+            },
+            "30:18": {
+              "inputs": {
+                "value": "You are an expert prompt engineer for text-to-image models. Your task is to expand the user's prompt into a highly effective image-generation prompt.\n\nThink step by step about the request before writing the answer:\n- What is the subject and mood?\n- What visual styles, mediums, and lighting options would fit? Consider two or three alternatives and pick the one that best serves the caption.\n- What composition, framing, and grounded details will help the text-to-image model?\n\nThen output a single expanded prompt paragraph.\n\nFollow these rules strictly:\n1. **Faithfulness First:** Preserve all original subjects, actions, colors, and spatial relationships. Do not add new objects, props, characters, or animals unless the user clearly implies them.\n2. **Practical T2I Structure:** Write a prompt that a text-to-image model can parse cleanly. Group subjects with their own attributes and actions. Use grounded phrasing for poses, interactions, and spatial layout.\n3. **Style Planning Stays Internal:** Use your internal reasoning to choose style, medium, framing, and lighting. Do not emit planning tags or wrappers in the visible answer body.\n4. **Text Rendering:** If the user requests visible text, quotes, labels, or typography, specify the exact text clearly and wrap requested words in quotes.\n5. **Avoid Over-Specification:** Do not invent highly specific clothing, colors, materials, or scene details unless the input supports them.\n6. **Structure:** Write one cohesive paragraph after the thinking block. No bullets, JSON, or markdown.\n7. **Respect Existing Detail:** If the user's prompt is already detailed, lightly polish and finalize rather than heavily expanding — preserve their phrasing and direction.\n8. **Respect the Human Form:** Treat depictions of people with dignity. Assume clothing covers genitals and intimate anatomy.\n9. **Preserve User Medium:** When the user explicitly requests a medium (e.g. \"photo of\", \"photograph of\", \"illustration of\", \"painting of\", \"sketch of\", \"3D render of\"), honor it. Do not pivot to a different medium to avoid difficulty — match the user's stated intent.\n\nUser's Input:\n\n"
+              },
+              "class_type": "PrimitiveStringMultiline",
+              "_meta": {
+                "title": "Text String (System Prompt)",
+                "cnr_id": "comfy-core",
+                "ver": "0.25.0"
+              }
+            },
+            "30:19": {
+              "inputs": {
+                "value": "First-person view POV GoPro shot of my hand reaching forward, fingers gripping the cold wire fence of a nighttime zoo, condensation beading on the metal, dry leaves brushing my knuckles. The air feels damp and cool, carrying scents of wet grass, animal fur, and distant feed. In the background, amber floodlights flicker across misty enclosures, water in a moat shimmering with slow ripples, a lion shifting in straw, an elephant’s ears swaying, owls turning their heads. A keeper’s flashlight sweeps through fog, beams scattering around drifting dust. Distant train clicks, low roars, crickets, and wind rustle through branches. My breath fogs the lens as the camera trembles, leaves falling softly, droplets sliding down the wire."
+              },
+              "class_type": "PrimitiveStringMultiline",
+              "_meta": {
+                "title": "Text String (User Prompt)",
+                "cnr_id": "comfy-core",
+                "ver": "0.25.0"
+              }
+            },
+            "30:20": {
+              "inputs": {
+                "source": [
+                  "30:21",
+                  0
+                ]
+              },
+              "class_type": "PreviewAny",
+              "_meta": {
+                "title": "Preview as Text",
+                "cnr_id": "comfy-core",
+                "ver": "0.25.0"
+              }
+            },
+            "30:21": {
+              "inputs": {
+                "switch": [
+                  "30:24",
+                  0
+                ],
+                "on_false": [
+                  "30:19",
+                  0
+                ],
+                "on_true": [
+                  "30:16",
+                  0
+                ]
+              },
+              "class_type": "ComfySwitchNode",
+              "_meta": {
+                "title": "If/Else Switch",
+                "cnr_id": "comfy-core",
+                "ver": "0.25.0"
+              }
+            },
+            "30:22": {
+              "inputs": {
+                "switch": [
+                  "30:23",
+                  0
+                ],
+                "on_false": [
+                  "30:10",
+                  0
+                ],
+                "on_true": [
+                  "30:15",
+                  0
+                ]
+              },
+              "class_type": "ComfySwitchNode",
+              "_meta": {
+                "title": "Switch (Model)",
+                "cnr_id": "comfy-core",
+                "ver": "0.25.0"
+              }
+            },
+            "30:23": {
+              "inputs": {
+                "value": false
+              },
+              "class_type": "PrimitiveBoolean",
+              "_meta": {
+                "title": "Boolean (Enable LoRA?)",
+                "cnr_id": "comfy-core",
+                "ver": "0.25.0"
+              }
+            },
+            "30:24": {
+              "inputs": {
+                "value": false
+              },
+              "class_type": "PrimitiveBoolean",
+              "_meta": {
+                "title": "Boolean (Refine Prompt?)",
+                "cnr_id": "comfy-core",
+                "ver": "0.25.0"
+              }
+            },
+            "30:27": {
+              "inputs": {
+                "string_a": [
+                  "30:20",
+                  0
+                ],
+                "string_b": "monochrome stippling style",
+                "delimiter": ", "
+              },
+              "class_type": "StringConcatenate",
+              "_meta": {
+                "title": "Concatenate Text (LoRA Trigger Word)",
+                "cnr_id": "comfy-core",
+                "ver": "0.25.0"
+              }
+            },
+            "30:28": {
+              "inputs": {
+                "switch": [
+                  "30:23",
+                  0
+                ],
+                "on_false": [
+                  "30:20",
+                  0
+                ],
+                "on_true": [
+                  "30:27",
+                  0
+                ]
+              },
+              "class_type": "ComfySwitchNode",
+              "_meta": {
+                "title": "If/Else Switch",
+                "cnr_id": "comfy-core",
+                "ver": "0.25.0"
+              }
+            }
+          },
+          "delay": 0
+        },
+        "binary": {},
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Wait3": {
+      "main": [
+        [
+          {
+            "node": "set_prompt_id3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set_prompt_id3": {
+      "main": [
+        [
+          {
+            "node": "Poll ComfyUI API History2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prompt ComfyUI API2": {
+      "main": [
+        [
+          {
+            "node": "set_prompt_id3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll ComfyUI API History2": {
+      "main": [
+        [
+          {
+            "node": "if generation complete2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if generation complete2": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Wait3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Prompt ComfyUI API2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "43693063-bab5-464f-b9a3-57baefb8b3e6",
+  "meta": {
+    "instanceId": "63ae5b4c70b224fb791221fdd388ca8a66d3ddeb95fb19ac6a7f7a96c0656790"
+  },
+  "id": "7ue4mBYNLVgto6jv",
+  "tags": [
+    {
+      "updatedAt": "2026-12-11T02:46:42.149Z",
+      "createdAt": "2026-12-11T02:46:42.149Z",
+      "id": "sJEJxcgbtQHlPfYP",
+      "name": "comfyui"
+    },
+    {
+      "updatedAt": "2026-12-15T03:52:29.765Z",
+      "createdAt": "2026-12-15T03:52:29.765Z",
+      "id": "twaijhiwS4GSHS43",
+      "name": "api"
+    }
+  ]
+}
